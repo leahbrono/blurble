@@ -1,10 +1,10 @@
 # Meme VS
 
-Upload a meme, add top and bottom text, and send it into battle. Signed-in players see two random memes, vote for the funnier one, then see each meme's win rate. Your gallery lists your memes so you can edit their captions or delete them.
+Upload a post, caption it, and send it into battle. Signed-in players see two random posts, vote for the funnier one, then see each post's win rate. Your gallery lists your posts so you can edit their captions or delete them.
 
 **Stack:** Node.js · Vercel Functions · MongoDB Atlas + Mongoose · Vercel Blob (images) · Auth0 (login)
 
-**Project category:** Database + Backend Library. Auth0 adds real logins, which give each meme an owner and let the server allow only one vote per person per battle.
+**Project category:** Database + Backend Library. Auth0 adds real logins, which give each post an owner and let the server allow only one vote per person per battle.
 
 ## Project structure
 
@@ -54,10 +54,10 @@ public/              The website
 
 | Action | Vercel Blob | MongoDB |
 | --- | --- | --- |
-| Upload | Stores the image, returns its URL | Creates a meme with that URL, the captions and your user id |
+| Upload | Stores the image, returns its URL | Creates a post with that URL, the captions and your user id |
 | Vote | — | Creates a vote, adds 1 appearance to both memes and 1 win to the winner |
 | Edit captions | — | Updates `topText` / `bottomText` |
-| Delete | Deletes the image file | Deletes the meme and its votes |
+| Delete | Deletes the image file | Deletes the post and its votes |
 
 Captions are stored as text and drawn on top of the image with CSS, so editing a caption never touches the image.
 
