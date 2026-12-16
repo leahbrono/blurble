@@ -1,0 +1,20 @@
+{
+  "name": "meme-vs",
+  "version": "1.0.0",
+  "description": "Meme VS: upload memes, battle them head to head, and vote for the funnier one",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+  "start": "npx vercel dev"
+},
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@vercel/blob": "^1.0.1",
+    "jose": "^6.0.0",
+    "mongoose": "^9.13.1"
+  }
+}

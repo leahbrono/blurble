@@ -1,0 +1,896 @@
+/* ---- Base ---- */
+
+:root {
+  --bg: #121212;
+  --surface: #1a1a1a;
+  --field: #222222;
+  --line: #3b3a1e;         /* the olive outline from the wireframes */
+  --yellow: #ffe500;
+  --text: #ffffff;
+  --muted: #a8a8a8;
+  --placeholder: #d9d9d9;  /* light grey for empty image areas */
+  --danger: #ff8a7a;
+  color-scheme: dark;
+
+  /* The yellow with a lighter diagonal highlight in the top-left half, used on the main buttons */
+  --yellow-sheen: linear-gradient(to bottom right, #ffee5c 49.5%, var(--yellow) 50.5%);
+
+  /* ============================================================
+     HOVER FILL ANIMATION: change these to adjust it
+     --fill-duration: how long the yellow takes to slide in
+                      (e.g. 0.2s = snappier, 0.6s = slower)
+     --fill-easing:   the speed curve (ease-out starts fast and slows
+                      down at the end; try linear or ease-in-out)
+     The animation itself is in the "Home" section: .home-card::before
+     ============================================================ */
+  --fill-duration: 0.35s;
+  --fill-easing: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Text and spacing are in rem, so this scales the whole site up a little on large screens */
+html {
+  font-size: clamp(16px, 0.85rem + 0.3vw, 20px);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  /* Background shading: a soft diagonal split, lighter towards the top left */
+  background: linear-gradient(to bottom right, #171717 0%, #131313 46%, #0e0e0e 54%, #0a0a0a 100%) fixed;
+  color: var(--text);
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* The app area fills the space under the header, so a screen can centre itself in it */
+#app {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+#app > .view {
+  flex: 1;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+a {
+  color: var(--yellow);
+}
+
+:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.loading,
+.message {
+  color: var(--muted);
+  text-align: center;
+}
+
+.loading {
+  margin-top: 40vh;
+}
+
+.message:empty,
+.error:empty {
+  display: none;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.error {
+  margin: 0;
+  color: var(--danger);
+  font-size: 0.875rem;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+
+/* ---- Buttons ---- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0 1.25rem;
+  border: 0;
+  border-radius: 6px;
+  font: 500 1rem 'Inter', sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* Yellow buttons use the condensed italic type from the wireframes */
+.btn-primary {
+  background: var(--yellow);
+  color: #111111;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #fff176;
+}
+
+.btn-secondary {
+  background: var(--field);
+  color: var(--muted);
+}
+
+.btn-secondary:hover {
+  background: #2c2c2c;
+  color: var(--text);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--muted);
+  text-decoration: underline;
+}
+
+.btn-danger {
+  background: transparent;
+  color: var(--danger);
+  border: 1px solid var(--danger);
+  margin-right: auto;
+}
+
+.btn-large {
+  width: min(360px, 90vw);
+  min-height: 72px;
+  font-size: 1.35rem;
+}
+
+.btn-large.btn-primary {
+  font-size: 2rem;
+}
+
+.btn-small {
+  min-height: 40px;
+  padding: 0 1rem;
+}
+
+
+/* ---- Meme post: the image, with its caption underneath like an Instagram post ---- */
+
+.meme-post {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.meme {
+  position: relative;
+  display: block;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: var(--placeholder);
+  border-radius: 10px;
+}
+
+.meme img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.meme-caption {
+  display: block;
+  margin: 0;
+  color: var(--text);
+  font-size: 0.95rem;
+  line-height: 1.45;
+  white-space: pre-wrap;      /* keep line breaks the person typed */
+  overflow-wrap: anywhere;
+}
+
+.meme-caption:empty {
+  display: none;
+}
+
+/* ---- Login ---- */
+
+.view-login {
+  min-height: 100vh;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(2rem, 8vw, 8rem);
+  padding: 2rem;
+}
+
+.wordmark {
+  margin: 0;
+  color: var(--yellow);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: clamp(5rem, 11vw, 9.5rem);
+  line-height: 0.85;
+  letter-spacing: -0.01em;
+}
+
+.login-brand p {
+  max-width: 21rem;
+  margin: 1rem 0 0;
+  color: var(--muted);
+  font-size: 1.3rem;
+  line-height: 1.35;
+}
+
+.login-card {
+  width: min(460px, 100%);
+  padding: 3rem 2.25rem;
+  border-color: var(--yellow);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  text-align: center;
+}
+
+.login-card h2 {
+  margin: 0 0 0.5rem;
+  color: var(--muted);
+  font-size: 1.75rem;
+  font-weight: 500;
+}
+
+.login-card .btn-primary {
+  min-height: 56px;
+  font-size: 1.5rem;
+}
+
+.login-card p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+
+/* ---- Header ---- */
+
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  padding: 0.75rem 2rem;
+  background: rgba(10, 10, 10, 0.55);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.main-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  margin-left: auto;    /* pushes the links and avatar to the right */
+}
+
+/* Page links stay gray, and turn yellow when hovered */
+.main-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.main-nav a:hover,
+.main-nav a:focus-visible {
+  color: var(--yellow);
+}
+
+.logo {
+  color: var(--yellow);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-style: italic;
+  font-weight: 800;
+  font-size: 3rem;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.avatar {
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--placeholder);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.account-menu {
+  position: fixed;
+  inset: 76px 1.5rem auto auto;
+  margin: 0;
+  min-width: 200px;
+  padding: 1rem;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.account-menu p {
+  margin: 0 0 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+.account-menu .btn {
+  width: 100%;
+}
+
+
+/* ---- Home: three cards side by side, centred on the page ---- */
+
+.view-home {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.5rem;
+}
+
+.home-cards {
+  width: min(1400px, 100%);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.home-card {
+  position: relative;
+  isolation: isolate;        /* keeps the sliding fill (below) behind the card's text */
+  overflow: hidden;
+  flex: 1 1 300px;
+  min-height: clamp(340px, 42vh, 480px);
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  border-radius: 22px;
+  background: #1d1d1d;
+  box-shadow: 0 20px 15px -20px rgba(0, 0, 0, 0.6);
+  color: var(--text);
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+
+.home-card svg {
+  width: 3.5rem;
+  height: 3.5rem;
+  margin-bottom: auto;       /* pushes the title and text to the bottom of the card */
+  color: var(--yellow);
+  transition: color 0.15s ease;
+}
+
+.home-card-title {
+  color: var(--yellow);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-style: italic;
+  font-weight: 800;
+  font-size: 3.1rem;
+  line-height: 1;
+  text-transform: uppercase;
+  transition: color 0.15s ease;
+}
+
+.home-card-text {
+  font-size: 1.1rem;
+  line-height: 1.45;
+  color: var(--muted);
+  transition: color 0.15s ease;
+}
+
+/* ============================================================
+   HOVER FILL ANIMATION
+   ::before is a yellow layer behind the card's content. It starts as a
+   zero-size triangle in the top-left corner (clip-path), and on hover it
+   grows into a triangle big enough to cover the whole card, so the yellow
+   sweeps in diagonally from the top left.
+   Speed and easing: --fill-duration and --fill-easing at the top of this file.
+   To start from a different corner, change the 0 0 points, e.g. top right:
+   polygon(100% 0, 100% 0, 100% 0) -> polygon(100% 0, -100% 0, 100% 200%)
+   ============================================================ */
+.home-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--yellow-sheen);
+  clip-path: polygon(0 0, 0 0, 0 0);
+  transition: clip-path var(--fill-duration) var(--fill-easing);
+}
+
+.home-card:hover::before,
+.home-card:focus-visible::before {
+  clip-path: polygon(0 0, 200% 0, 0 200%);
+}
+
+/* Text and icon switch to dark once the yellow is behind them */
+.home-card:hover svg,
+.home-card:hover .home-card-title,
+.home-card:focus-visible svg,
+.home-card:focus-visible .home-card-title {
+  color: #111111;
+}
+
+.home-card:hover .home-card-text,
+.home-card:focus-visible .home-card-text {
+  color: #2b2410;
+}
+
+.home-card:hover {
+  transform: translateY(-4px);
+}
+
+/* Start game is the main button: yellow with the diagonal highlight from the start */
+.home-card-primary {
+  background: var(--yellow-sheen);
+}
+
+.home-card-primary svg,
+.home-card-primary .home-card-title {
+  color: #111111;
+}
+
+.home-card-primary .home-card-text {
+  color: #2b2410;
+}
+
+/* ---- Battle ---- */
+
+.view-battle {
+  width: min(1300px, 100%);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2rem 1.5rem;
+}
+
+.arena {
+  display: flex;
+  flex-wrap: nowrap;         /* side by side; stacks only on phones (see below) */
+  align-items: stretch;      /* both cards match in height */
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.battle-card {
+  position: relative;
+  flex: 0 1 min(480px, 40vw, 52vh);  /* as big as fits the window's width and height */
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 0;
+  background: #111111;
+  color: var(--text);
+  border: 1px solid rgba(255, 229, 0, 0.75);
+  border-radius: 18px;
+  overflow: hidden;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.battle-card:hover:not(:disabled) {
+  border-color: var(--yellow);
+}
+
+.battle-card:disabled {
+  cursor: default;
+}
+
+.battle-card.chosen {
+  border-color: var(--yellow);
+  box-shadow: 0 0 0 5px var(--yellow);
+}
+
+.battle-card .meme-post {
+  gap: 0;
+}
+
+.battle-card .meme {
+  background: #1e1e1e;
+  border-radius: 0;
+}
+
+.battle-card .meme-caption {
+  padding: 1rem 1.1rem 0;
+  font-size: 1.05rem;
+}
+
+.heart {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 44px;
+  height: 44px;
+  fill: var(--yellow);
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6));
+}
+
+.stats {
+  display: block;
+  margin-top: auto;          /* win rate sits at the bottom of the card */
+  padding: 0.9rem 1.1rem 1.2rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.bar {
+  display: block;
+  height: 8px;
+  margin-top: 0.5rem;
+  border-radius: 999px;
+  background: #2e2e2e;
+  overflow: hidden;
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  background: var(--yellow);
+  transition: width 0.4s ease;
+}
+
+.vs {
+  align-self: center;
+  color: var(--yellow);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-style: italic;
+  font-weight: 800;
+  font-size: clamp(4rem, 7vw, 6.5rem);
+  padding: 0 0.5rem;
+}
+
+.battle-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1.5rem;
+}
+
+.battle-actions .btn {
+  min-height: 52px;
+  padding: 0 1.75rem;
+  font-size: 1.4rem;
+}
+
+
+/* ---- Create ---- */
+
+.view-create {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2rem 1.5rem;
+}
+
+.create-panel {
+  width: min(1150px, 100%);
+  margin: 0 auto;
+  padding: 1rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 1.25rem;
+}
+
+#create-preview .meme-caption {
+  padding: 0 0.25rem;
+  font-size: 1.05rem;
+}
+
+.create-fields,
+.meme-dialog form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.5rem 0.5rem;
+}
+
+.create-fields {
+  font-size: 1.05rem;
+}
+
+.create-fields .form-actions .btn {
+  min-height: 54px;
+}
+
+.create-fields .form-actions .btn-primary {
+  font-size: 1.5rem;
+}
+
+.create-fields label,
+.meme-dialog label {
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.create-fields textarea,
+.meme-dialog textarea {
+  resize: vertical;
+  min-height: 88px;
+  padding: 0.65rem 0.75rem !important;
+  line-height: 1.45;
+}
+
+.create-fields textarea,
+.meme-dialog textarea,
+.create-fields input[type="text"],
+.meme-dialog input[type="text"] {
+  min-height: 44px;
+  padding: 0 0.75rem;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: var(--field);
+  color: var(--text);
+  font: inherit;
+}
+
+.create-fields textarea:focus,
+.meme-dialog textarea:focus,
+.create-fields input[type="text"]:focus,
+.meme-dialog input[type="text"]:focus {
+  border-color: var(--yellow);
+  outline: none;
+}
+
+/* The file input is hidden; the whole bar acts as its button */
+.upload-field.upload-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56px;
+  margin-top: 0;
+  padding: 0 1rem;
+  border-radius: 6px;
+  background: var(--field);
+  color: var(--muted);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.upload-field:hover {
+  color: var(--text);
+}
+
+.upload-field:focus-within {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+}
+
+.upload-field input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.char-count {
+  margin: 0;
+  align-self: flex-end;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.fine-print {
+  margin: 1rem 0 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.form-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 0.75rem;
+}
+
+.form-actions .btn-primary {
+  flex: 1;
+}
+
+
+/* ---- Gallery ---- */
+
+.view-gallery {
+  width: min(1400px, 100%);
+  margin: 0 auto;
+  padding: 2.5rem 2rem 4rem;
+}
+
+.page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.page-title {
+  flex: 1;
+  margin: 0;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-style: italic;
+  font-weight: 800;
+  font-size: clamp(2.5rem, 4vw, 3.5rem);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.back-link span {
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(270px, 100%), 1fr));
+  gap: 2rem;
+}
+
+.gallery-tile {
+  display: flex;             /* keep each tile's image at the top, even when captions differ in length */
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.gallery-tile .meme {
+  background-clip: padding-box; /* stops the grey placeholder showing through the border */
+  border: 4px solid transparent;
+  border-radius: 14px;
+  transition: border-color 0.15s ease;
+}
+
+.gallery-tile:hover .meme,
+.gallery-tile:focus-visible .meme,
+.gallery-tile.selected .meme {
+  border-color: var(--yellow);
+}
+
+/* Show up to two lines of the caption under each tile */
+.gallery-tile .meme-caption {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+/* ---- Edit dialog ---- */
+
+.meme-dialog {
+  width: min(500px, 92vw);
+  max-height: calc(100vh - 2rem);
+  margin: auto;              /* centres the dialog both ways */
+  padding: 1.25rem;
+  overflow-y: auto;
+  color: var(--text);
+}
+
+.dialog-image {
+  width: min(100%, 42vh);
+  margin: 0 auto;
+}
+
+.meme-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(3px);
+}
+
+.meme-dialog h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.meme-dialog #dialog-stats {
+  margin: 0.5rem 0 0;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 700px) {
+  /* Phone header: logo and avatar on top, page links in a row underneath */
+  .app-header {
+    padding: 0.6rem 1rem;
+  }
+
+  .logo {
+    font-size: 2rem;
+  }
+
+  .avatar {
+    margin-left: auto;
+  }
+
+  .main-nav {
+    order: 3;
+    width: 100%;
+    margin-left: 0;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+  }
+
+  .main-nav a {
+    padding: 0 0.7rem;
+    font-size: 0.9rem;
+  }
+
+  .vs {
+    width: 100%;
+    text-align: center;
+    font-size: 3.5rem;
+  }
+
+  .arena {
+    flex-wrap: wrap;
+  }
+
+  .battle-card {
+    flex-basis: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar span {
+    transition: none;
+  }
+}

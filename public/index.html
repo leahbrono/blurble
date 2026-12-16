@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blurble</title>
+
+  <!-- Fonts: Barlow Condensed for headings and buttons, Inter for everything else -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,700;1,800&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet">
+
+  <!-- Auth0 SPA SDK: handles the login redirect and gives us an access token for our API -->
+  <script src="https://cdn.jsdelivr.net/npm/@auth0/auth0-spa-js@2/dist/auth0-spa-js.production.js"></script>
+
+  <link href="style.css" rel="stylesheet">
+  <!-- A yellow square as the favicon -->
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3Crect width='1' height='1' fill='%23FFE500'/%3E%3C/svg%3E">
+</head>
+
+<body>
+  <!-- Shown while Auth0 checks whether the visitor is already signed in -->
+  <p id="loading" class="loading">Loading…</p>
+
+  <!-- ===== Login ===== -->
+  <section id="view-login" class="view view-login" hidden>
+    <div class="login-brand">
+      <h1 class="wordmark">Blurble.</h1>
+      <p>The friendly competition game of caption comparisons.</p>
+    </div>
+    <div class="panel login-card">
+      <h2>Sign in with Email</h2>
+      <p class="muted">You'll sign in on a secure Auth0 page, then come right back here.</p>
+      <button id="login" class="btn btn-primary" type="button">Log in</button>
+      <button id="signup" class="btn btn-ghost" type="button">New here? Create an account</button>
+    </div>
+  </section>
+
+  <!-- ===== Header for signed-in screens ===== -->
+  <header id="app-header" class="app-header" hidden>
+    <a href="#home" class="logo" aria-label="Blurble home">B</a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="#battle" data-screen="battle">Start Game</a>
+      <a href="#create" data-screen="create">Upload Post</a>
+      <a href="#gallery" data-screen="gallery">View Gallery</a>
+    </nav>
+    <button id="avatar" class="avatar" type="button" popovertarget="account-menu" aria-label="Account menu">
+      <img id="avatar-image" alt="" hidden>
+    </button>
+    <div id="account-menu" class="account-menu" popover>
+      <p id="account-name"></p>
+      <button id="logout" class="btn btn-secondary" type="button">Log out</button>
+    </div>
+  </header>
+
+  <main id="app" hidden>
+    <!-- ===== Home: choose a path ===== -->
+    <section id="view-home" class="view view-home" hidden>
+      <h1 class="visually-hidden">Choose what to do</h1>
+      <nav class="home-cards" aria-label="Choose a path">
+        <a href="#create" class="home-card">
+          <!-- Pencil icon -->
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7.5 18.5 3 20l1.5-4.5z" />
+            <path d="M14.5 5.5l3 3" />
+          </svg>
+          <span class="home-card-title">Join the battle</span>
+          <span class="home-card-text">Upload an image, create your caption and throw it into battle.</span>
+        </a>
+        <a href="#battle" class="home-card home-card-primary">
+          <!-- Crossed swords icon -->
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.5 17.5L3 6V3h3l11.5 11.5" />
+            <path d="M13 19l6-6" />
+            <path d="M16 16l4 4" />
+            <path d="M19 21l2-2" />
+            <path d="M14.5 6.5L18 3h3v3l-3.5 3.5" />
+            <path d="M5 14l4 4" />
+            <path d="M7 17l-3 3" />
+            <path d="M3 19l2 2" />
+          </svg>
+          <span class="home-card-title">Start game</span>
+          <span class="home-card-text">Two random posts go head to head. Vote for your favourites.</span>
+        </a>
+        <a href="#gallery" class="home-card">
+          <!-- Picture icon -->
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="16" rx="1.5" />
+            <path d="M3 17l5-6 4 5 3-3 6 6" />
+            <circle cx="16" cy="9" r="1.5" />
+          </svg>
+          <span class="home-card-title">View your posts</span>
+          <span class="home-card-text">Browse, edit, or delete your posts.</span>
+        </a>
+      </nav>
+    </section>
+
+    <!-- ===== Battle ===== -->
+    <section id="view-battle" class="view view-battle" hidden>
+      <h1 class="visually-hidden">Vote for your favourite post</h1>
+      <p id="battle-message" class="message" role="status"></p>
+      <div id="battle-arena" class="arena">
+        <button class="battle-card" type="button" data-side="0"></button>
+        <span class="vs" aria-hidden="true">VS</span>
+        <button class="battle-card" type="button" data-side="1"></button>
+      </div>
+      <div class="battle-actions">
+        <button id="next" class="btn btn-primary" type="button">Next <span aria-hidden="true">›</span></button>
+      </div>
+    </section>
+
+    <!-- ===== Upload a post ===== -->
+    <section id="view-create" class="view view-create" hidden>
+      <h1 class="visually-hidden">Upload a post</h1>
+      <form id="create-form" class="panel create-panel">
+        <div id="create-preview" class="meme-post">
+          <div class="meme">
+            <img alt="" hidden>
+          </div>
+          <p class="meme-caption" aria-hidden="true"></p>
+        </div>
+        <div class="create-fields">
+          <label class="upload-field">
+            <span id="upload-label">Upload PNG, JPG or GIF</span>
+            <span aria-hidden="true">+</span>
+            <input id="image-input" name="image" type="file" accept="image/png,image/jpeg,image/gif">
+          </label>
+          <label for="caption-input">Caption:</label>
+          <textarea id="caption-input" name="caption" maxlength="150" rows="3" placeholder="Write a caption…"></textarea>
+          <p class="char-count" aria-live="polite"><span id="caption-count">0</span>/150</p>
+          <p class="fine-print">Your posts will be added to the roster of the competition and be voted against
+            your competitors. They will also be added to your personal gallery where you can view, edit and delete
+            them.</p>
+          <p id="create-error" class="error" role="status"></p>
+          <div class="form-actions">
+            <a href="#home" class="btn btn-secondary">Back</a>
+            <button id="lock-in" class="btn btn-primary" type="submit">Lock in</button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- ===== Gallery ===== -->
+    <section id="view-gallery" class="view view-gallery" hidden>
+      <div class="page-head">
+        <a href="#home" class="btn btn-secondary back-link"><span aria-hidden="true">‹</span> Back</a>
+        <h1 class="page-title">Your Posts</h1>
+        <a href="#create" class="btn btn-primary">+ New post</a>
+      </div>
+      <p id="gallery-message" class="message" role="status"></p>
+      <div id="gallery-grid" class="gallery-grid"></div>
+    </section>
+  </main>
+
+  <!-- Opens when a post in the gallery is selected: view stats, edit the caption or delete -->
+  <dialog id="meme-dialog" class="panel meme-dialog" aria-labelledby="dialog-title">
+    <form id="edit-form" method="dialog">
+      <h2 id="dialog-title">Edit post</h2>
+      <div class="meme dialog-image"><img id="dialog-image" alt=""></div>
+      <p id="dialog-stats" class="muted"></p>
+      <label for="edit-caption">Caption:</label>
+      <textarea id="edit-caption" maxlength="150" rows="3" placeholder="Write a caption…"></textarea>
+      <p id="dialog-error" class="error" role="status"></p>
+      <div class="form-actions">
+        <button id="delete-meme" class="btn btn-danger" type="button">Delete</button>
+        <button id="close-dialog" class="btn btn-secondary" type="button">Cancel</button>
+        <button id="save-meme" class="btn btn-primary" type="submit">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="main.js" type="module"></script>
+</body>
+
+</html>
